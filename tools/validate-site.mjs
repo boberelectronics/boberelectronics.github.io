@@ -111,7 +111,7 @@ assert.doesNotMatch(js, /data\.additionalReviews/, 'The 38 historical additional
 for (const id of ['toggle-all-featured', 'refurb-featured-toggle', 'refurb-count', 'archive-count', 'hardware-count']) assert.ok(!scriptIds.includes(id), `Removed counter/toggle still used in JavaScript: ${id}`);
 const featuredStart = html.search(/<section\b[^>]*id=["']featured["']/i);
 const testimonialsStart = html.search(/\bid=["']testimonials["']/i);
-assert.ok(testimonialsStart > featuredStart && testimonialsStart < html.indexOf('</section>', featuredStart), 'Five-review feature must remain inside the featured PC section');
+assert.ok(testimonialsStart > featuredStart && testimonialsStart < html.indexOf('</section>', featuredStart), 'Highlighted-review feature must remain inside the featured PC section');
 for (const id of ['hero-slides', 'hero-prev', 'hero-next', 'hero-pause', 'hero-position', 'hero-dots']) assert.ok(idSet.has(id), `Missing hero carousel control: ${id}`);
 assert.match(tags.find(tag => tag.attributes.id === 'hero-position').attributes.class || '', /\bsr-only\b/, 'Hero position should be visually hidden while remaining accessible');
 assert.equal(headingText('stores-title').toLowerCase(), 'our marketplaces');
@@ -159,5 +159,5 @@ await import('./validate-refurbished.mjs');
 await import('./validate-archive.mjs');
 await import('./validate-hero.mjs');
 await import('./validate-navigation.mjs');
-console.log('PASS: Five highlighted reviews remain public, 38 additional records remain data-only, eight-close-up carousel controls resolve, and available design references match their recorded hashes.');
+console.log('PASS: Six highlighted reviews remain public, 38 additional records remain data-only, eight-close-up carousel controls resolve, and available design references match their recorded hashes.');
 console.log('PASS: Both JavaScript files parse successfully. Browser layout and remaining interactions require the separate visual QA pass.');

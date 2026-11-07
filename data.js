@@ -1012,6 +1012,11 @@ window.BOBER_DATA = {
       "user": "Restored-Jawa#1251",
       "date": "August 8, 2025",
       "text": "Bober Electronics was stellar! They messaged me first off letting me know if I had any questions or concerns I could let them know directly. They gave regular updates, answered all my questions, and the PC was double-packed securely for shipping. They did everything a professional custom workshop should be doing and made a completely seamless experience. Highly recommended."
+    },
+    {
+      "user": "Exalted-Jawa#5047",
+      "date": "August 28, 2026",
+      "text": "Wonderful buying experience. helpful and responsive the entire time, would definitely buy from them again"
     }
   ],
   "additionalReviews": [

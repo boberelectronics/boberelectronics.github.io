@@ -111,7 +111,7 @@ reduced.setReducedMotion(true);
 assert.equal(reduced.timers.size, 0);
 
 const reviews = nodes['featured-reviews-list'].children;
-assert.equal(reviews.length, 5, 'Exactly the five original highlighted reviews should render');
+assert.equal(reviews.length, 6, 'Exactly the six highlighted reviews should render');
 assert.equal(reviews[0].classList.contains('review-featured'), true);
 reviews.forEach((card, index) => {
   const review = window.BOBER_DATA.featuredReviews[index];
@@ -122,4 +122,4 @@ reviews.forEach((card, index) => {
 });
 assert.equal(window.BOBER_DATA.additionalReviews.length, 38, 'Removing the public section must preserve the original feedback data');
 console.log('PASS: Eight authentic hero close-ups retain correct frames and alternative text without visible captions, lazy image loading, wraparound controls, stable dot/control focus, and exact 6-second rotation.');
-console.log('PASS: User pause, reduced motion, hidden page, offscreen suspension and page-exit cleanup pass actual-handler checks; all five original highlighted reviews render together verbatim.');
+console.log('PASS: User pause, reduced motion, hidden page, offscreen suspension and page-exit cleanup pass actual-handler checks; all six highlighted reviews render together verbatim.');

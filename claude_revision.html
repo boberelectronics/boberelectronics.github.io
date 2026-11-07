@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Custom gaming PCs and refurbished & restored hardware. Quality Computers - Competitive Prices. Over $120K in sales, 80+ five-star reviews, and 20+ refurbished & restored GPUs sold.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Bober Electronics — Quality Computers - Competitive Prices">
+    <meta property="og:description" content="Custom gaming PCs and restored computer hardware. Explore selected past builds and our official stores.">
+    <meta property="og:image" content="https://boberelectronics.github.io/assets/images/webp/closeups/closeup-01-1280.webp">
+    <meta property="og:url" content="https://boberelectronics.github.io/">
+    <title>Bober Electronics — Custom PCs &amp; Restored Hardware</title>
+    <link rel="canonical" href="https://boberelectronics.github.io/">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <link rel="preload" href="assets/fonts/inter-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" href="assets/images/webp/closeups/closeup-01-2400.webp" media="(min-width: 900px)">
+    <link rel="preload" as="image" href="assets/images/webp/closeups/closeup-01-1280.webp" media="(max-width: 899px)">
+    <script src="data.js?v=20261018-featured-front-2" defer></script>
+    <script type="module">
+      // Large screens get the 2400px close-ups; data.js stays untouched.
+      const data = window.BOBER_DATA;
+      if (data && window.matchMedia('(min-width: 900px)').matches) {
+        (data.heroCloseups || []).forEach(item => { item.fullImage = item.fullImage.replace(/-1280\.webp$/, '-2400.webp'); });
+      }
+    </script>
+    <script src="script.js?v=20261018-featured-front-2" defer></script>
+    <style>
+      @font-face {
+        font-family: 'Inter';
+        src: url('assets/fonts/inter-variable-latin.woff2') format('woff2-variations'), url('assets/fonts/inter-variable-latin.woff2') format('woff2');
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        --bg: #000;
+        --surface: #0E0E10;
+        --surface-2: #1C1C1E;
+        --line: rgba(255, 255, 255, 0.09);
+        --line-2: rgba(255, 255, 255, 0.16);
+        --text: #F5F5F7;
+        --muted: #86868B;
+        --soft: #A1A1A6;
+
+        --font: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+        --gutter: clamp(20px, 4vw, 48px);
+        --max: 1280px;
+        --section: clamp(96px, 11vw, 160px);
+        --radius: 18px;
+        --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+        --nav-h: 52px;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+
+      html {
+        background: var(--bg);
+        color-scheme: dark;
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--nav-h) + 24px);
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        font-size: 17px;
+        line-height: 1.5;
+        letter-spacing: -0.011em;
+        font-optical-sizing: auto;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+      img { display: block; max-width: 100%; }
+      a { color: inherit; }
+      button, input, select { font: inherit; color: inherit; letter-spacing: inherit; }
+      button { cursor: pointer; }
+      h1, h2, h3, p, dl, dd, figure, blockquote { margin: 0; }
+      :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 6px; }
+
+      .sr-only {
+        position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+      }
+      .skip-link {
+        position: fixed; top: 10px; left: 10px; z-index: 100; padding: 10px 16px; border-radius: 10px;
+        background: var(--text); color: #000; text-decoration: none; font-weight: 500;
+        transform: translateY(-160%); transition: transform 0.2s var(--ease);
+      }
+      .skip-link:focus { transform: none; }
+
+      .wrap { width: 100%; max-width: calc(var(--max) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 44px; padding: 0 22px; border-radius: 999px; border: 1px solid transparent;
+        font-size: 15px; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap;
+        transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+      }
+      .btn-primary { background: var(--text); color: #000; }
+      .btn-primary:hover { background: #fff; }
+      .btn-secondary { background: transparent; color: var(--text); border-color: var(--line-2); }
+      .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.4); }
+      .link {
+        display: inline-flex; align-items: center; gap: 6px;
+        color: var(--text); font-size: 15px; font-weight: 500; text-decoration: none;
+      }
+      .link:hover { text-decoration: underline; text-underline-offset: 4px; }
+      .ext::after {
+        content: ''; width: 8px; height: 8px; flex: none; background: currentColor; opacity: 0.7;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 8 8 2M3.5 2H8v4.5' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+                mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 8 8 2M3.5 2H8v4.5' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+      }
+
+      /* Navigation */
+      .site-header {
+        position: sticky; top: 0; z-index: 60;
+        background: rgba(0, 0, 0, 0.72);
+        -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.3s var(--ease);
+      }
+      .site-header.is-scrolled { border-color: var(--line); }
+      .nav-inner {
+        display: flex; align-items: center; justify-content: space-between; gap: 32px;
+        height: var(--nav-h); max-width: calc(var(--max) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter);
+      }
+      .nav-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 15px; font-weight: 600; letter-spacing: -0.015em; }
+      .nav-logo { width: 26px; height: auto; border-radius: 4px; }
+      .nav-links { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 34px); }
+      .nav-links a { color: rgba(245, 245, 247, 0.72); text-decoration: none; font-size: 13px; letter-spacing: -0.005em; transition: color 0.2s var(--ease); }
+      .nav-links a:hover, .nav-links a.is-current { color: var(--text); }
+      #menu-toggle { display: none; position: relative; width: 40px; height: 40px; padding: 0; border: 0; background: none; }
+      #menu-toggle span { position: absolute; left: 11px; right: 11px; height: 1.5px; border-radius: 1px; background: var(--text); transition: transform 0.3s var(--ease); }
+      #menu-toggle span:first-child { top: 16px; }
+      #menu-toggle span:last-child { top: 23px; }
+      #menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+      #menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+      /* Hero */
+      #hero { padding-top: clamp(64px, 9vw, 120px); }
+      .hero-copy { text-align: center; }
+      .hero-title {
+        font-size: clamp(2.5rem, 1.2rem + 5vw, 5.5rem);
+        line-height: 1.04; font-weight: 600; letter-spacing: -0.04em;
+      }
+      .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
+
+      .hero-showcase { margin-top: clamp(48px, 6vw, 80px); }
+      .hero-stage {
+        position: relative; overflow: hidden; border-radius: 24px; background: #000;
+        height: clamp(320px, 58vw, 680px);
+      }
+      .hero-slides { position: absolute; inset: 0; }
+      .hero-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.2s var(--ease); }
+      .hero-slide.is-active { opacity: 1; }
+      .hero-slide-image { width: 100%; height: 100%; object-fit: cover !important; object-position: 50% 50%; }
+      /* Focal points: keep the interesting hardware in frame. */
+      .hero-slide-image[data-src*="closeup-01"] { object-position: 50% 52%; }
+      .hero-slide-image[data-src*="closeup-07"] { object-position: 30% 45%; }
+      .hero-slide-image[data-src*="closeup-05"] { object-position: 60% 18%; }
+      .hero-slide-image[data-src*="closeup-08"] { object-position: 50% 74%; }
+      .hero-slide-image[data-src*="closeup-03"] { object-position: 50% 46%; }
+      .hero-slide-image[data-src*="closeup-04"] { object-position: 50% 56%; }
+      .hero-slide-image[data-src*="closeup-02"] { object-position: 30% 100%; }
+      .hero-slide-image[data-src*="closeup-06"] { object-position: 55% 78%; }
+
+      .hero-carousel-controls { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 20px; }
+      .hero-dots {
+        display: flex; align-items: center; gap: 2px; height: 36px; padding: 0 10px; border-radius: 999px; background: var(--surface-2);
+      }
+      .hero-dot { width: 18px; height: 36px; padding: 0; border: 0; background: none; display: grid; place-items: center; }
+      .hero-dot::before {
+        content: ''; width: 7px; height: 7px; border-radius: 50%; background: rgba(245, 245, 247, 0.35);
+        transition: background-color 0.3s var(--ease), width 0.3s var(--ease);
+      }
+      .hero-dot:hover::before { background: rgba(245, 245, 247, 0.6); }
+      .hero-dot.is-active::before { background: var(--text); }
+      .hero-transport { display: flex; gap: 10px; }
+      .hero-transport button {
+        position: relative; display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+        border: 0; border-radius: 50%; background: var(--surface-2); color: var(--text);
+        transition: background-color 0.2s var(--ease);
+      }
+      .hero-transport button:hover:not(:disabled) { background: #2C2C2E; }
+      .hero-transport button:disabled { opacity: 0.4; cursor: default; }
+      .hero-transport svg { width: 14px; height: 14px; }
+      .hero-pause-symbol { font-size: 0; }
+      #hero-pause::before, #hero-pause::after { content: ''; position: absolute; top: 12px; width: 2.5px; height: 12px; border-radius: 1px; background: var(--text); }
+      #hero-pause::before { left: 13.5px; }
+      #hero-pause::after { right: 13.5px; }
+      #hero-pause[aria-pressed="true"]::after { display: none; }
+      #hero-pause[aria-pressed="true"]::before {
+        left: 14px; top: 11.5px; width: 0; height: 0; border-radius: 0; background: none;
+        border-style: solid; border-width: 6.5px 0 6.5px 10px; border-color: transparent transparent transparent var(--text);
+      }
+
+      /* Track record */
+      .track-record {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+        margin-top: clamp(72px, 8vw, 112px); padding-top: 40px; border-top: 1px solid var(--line);
+      }
+      .metric-item { display: flex; flex-direction: column; gap: 6px; }
+      .metric-num { font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem); line-height: 1.05; font-weight: 600; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+      .metric-label { color: var(--muted); font-size: 15px; }
+
+      /* Sections */
+      .band { padding-top: var(--section); }
+      .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 48px; }
+      .section-head h2, .store-heading, .featured-reviews-header h2 {
+        font-size: clamp(2rem, 1.3rem + 2.2vw, 3rem); line-height: 1.08; font-weight: 600; letter-spacing: -0.035em;
+      }
+      .section-sub { margin-top: 12px; max-width: 52ch; color: var(--muted); font-size: 17px; }
+      .fine-print { color: var(--muted); font-size: 14px; }
+      .fine-print a { color: var(--soft); text-underline-offset: 3px; }
+      .fine-print a:hover { color: var(--text); }
+      .archive-note { margin-top: 8px; }
+
+      /* Marketplaces */
+      .store-heading { margin-bottom: 40px; }
+      .marketplace-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      .marketplace-card {
+        display: flex; flex-direction: column; gap: 10px; padding: 32px; border-radius: var(--radius);
+        background: var(--surface); border: 1px solid var(--line);
+      }
+      .marketplace-card h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
+      .marketplace-card p { flex: 1; color: var(--muted); font-size: 15px; line-height: 1.55; }
+      .marketplace-card .link { margin-top: 18px; }
+
+      /* Shared photo box: whole photo, uniform black box, never cropped. */
+      .build-photo, .hardware-photo, .archive-photo {
+        position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3;
+        border-radius: var(--radius); background: #000; border: 1px solid var(--line);
+        transition: border-color 0.3s var(--ease);
+      }
+      .build-photo img, .hardware-photo img, .archive-photo img {
+        width: 100%; height: 100%; object-fit: contain !important; object-position: 50% 50%;
+      }
+      .build-open:hover .build-photo, .hardware-open:hover .hardware-photo, .archive-open:hover .archive-photo { border-color: rgba(255, 255, 255, 0.28); }
+
+      .build-open, .hardware-open, .archive-open {
+        display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; border-radius: var(--radius);
+      }
+
+      /* Featured builds */
+      .build-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 24px; }
+      .build-body { display: block; padding: 20px 4px 0; }
+      .build-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; }
+      .build-name { display: contents; }
+      .build-name:not(.is-split) { display: block; grid-column: 1; font-size: 17px; font-weight: 600; }
+      .t-lead { grid-column: 1; font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; }
+      .t-spec { grid-column: 1 / -1; color: var(--muted); font-size: 14px; line-height: 1.5; }
+      .t-kind { grid-column: 1 / -1; color: var(--soft); font-size: 14px; }
+      .build-price { grid-column: 2; grid-row: 1; font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; }
+      .build-bottom { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; color: var(--text); font-size: 14px; font-weight: 500; }
+      .build-bottom .arrow { font-size: 12px; opacity: 0.7; }
+      .build-open:hover .build-bottom span:first-child { text-decoration: underline; text-underline-offset: 4px; }
+      .section-bottom { margin-top: 48px; }
+
+      /* Reviews */
+      .featured-reviews-wrap { padding-top: var(--section); }
+      .featured-reviews-header { margin-bottom: 48px; }
+      .featured-reviews-bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .review-card {
+        display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+        padding: 32px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line);
+      }
+      .review-quote { font-size: 16px; line-height: 1.6; color: rgba(245, 245, 247, 0.88); }
+      .review-featured { grid-column: 1 / -1; padding: clamp(36px, 5vw, 64px); }
+      .review-featured .review-quote { font-size: clamp(1.375rem, 1rem + 1.2vw, 2rem); line-height: 1.35; font-weight: 500; letter-spacing: -0.025em; color: var(--text); max-width: 40ch; }
+      .review-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 14px; }
+      .review-author { font-weight: 600; }
+      .review-date { color: var(--muted); }
+
+      /* Hardware */
+      .hardware-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 24px; }
+      .hardware-body { display: flex; flex-direction: column; gap: 4px; padding: 18px 4px 0; }
+      .hardware-category { color: var(--muted); font-size: 13px; }
+      .hardware-title { font-size: 17px; line-height: 1.35; font-weight: 600; letter-spacing: -0.015em; }
+      .hardware-sale { color: var(--soft); font-size: 14px; font-variant-numeric: tabular-nums; }
+      .hardware-bottom { margin-top: 10px; font-size: 14px; font-weight: 500; }
+      .hardware-open:hover .hardware-bottom { text-decoration: underline; text-underline-offset: 4px; }
+      .hardware-store-note { margin-top: 48px; }
+
+      /* Archives */
+      .archive-controls { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+      .search-wrap { position: relative; width: min(100%, 560px); }
+      .search-icon { position: absolute; left: 16px; top: 50%; width: 17px; height: 17px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+      .archive-search {
+        width: 100%; height: 48px; padding: 0 16px 0 44px; border: 1px solid transparent; border-radius: 12px;
+        background: var(--surface-2); color: var(--text); font-size: 16px; outline: none;
+        -webkit-appearance: none; appearance: none;
+        transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+      }
+      .archive-search::placeholder { color: var(--muted); opacity: 1; }
+      .archive-search:focus { border-color: rgba(255, 255, 255, 0.35); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08); }
+      .archive-search::-webkit-search-cancel-button {
+        -webkit-appearance: none; width: 14px; height: 14px; cursor: pointer; background: var(--muted);
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat;
+      }
+      .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+      .filter-tab {
+        height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--surface-2);
+        color: rgba(245, 245, 247, 0.8); font-size: 14px; white-space: nowrap;
+        transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+      }
+      .filter-tab:hover { background: #2C2C2E; color: var(--text); }
+      .filter-tab.is-active { background: var(--text); color: #000; font-weight: 500; }
+
+      .archive-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 20px; }
+      .archive-copy { display: block; padding: 14px 2px 0; }
+      .archive-title { display: block; font-size: 14px; line-height: 1.45; }
+      .archive-title.is-split { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: baseline; }
+      .archive-title .t-lead { font-size: 16px; }
+      .archive-title .t-sale { grid-column: 2; grid-row: 1; color: var(--soft); font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; }
+      .archive-title .t-spec { font-size: 13px; }
+      .archive-title .t-kind { font-size: 13px; color: var(--muted); }
+
+      .archive-load, .hardware-load { display: flex; flex-direction: column; align-items: center; gap: 20px; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); text-align: center; }
+      .archive-load-context { max-width: 56ch; color: var(--muted); font-size: 14px; }
+      .load-more {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        min-height: 48px; padding: 0 28px; border: 0; border-radius: 999px;
+        background: var(--text); color: #000; font-size: 15px; font-weight: 500;
+        transition: background-color 0.2s var(--ease);
+      }
+      .load-more:hover { background: #fff; }
+      .load-more::after {
+        content: ''; width: 12px; height: 12px; background: currentColor;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8.5 10 4.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+                mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8.5 10 4.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+      }
+      .empty-state { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 64px 24px; border-radius: var(--radius); background: var(--surface); text-align: center; }
+      .empty-state p { font-size: 19px; font-weight: 500; }
+      .text-link { padding: 0; border: 0; background: none; color: var(--soft); font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+      .text-link:hover { color: var(--text); }
+
+      /* Footer */
+      #footer { margin-top: var(--section); border-top: 1px solid var(--line); }
+      .footer-inner {
+        display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+        max-width: calc(var(--max) + var(--gutter) * 2); margin: 0 auto; padding: 28px var(--gutter) calc(28px + env(safe-area-inset-bottom));
+        color: var(--muted); font-size: 13px;
+      }
+      .footer-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600; }
+      .footer-links { display: flex; gap: 24px; }
+      .footer-links a { text-decoration: none; }
+      .footer-links a:hover { color: var(--text); }
+
+      /* Dialogs */
+      dialog { padding: 0; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); color: var(--text); }
+      dialog::backdrop { background: rgba(0, 0, 0, 0.75); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+      .icon-button {
+        display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%;
+        background: rgba(44, 44, 46, 0.85); color: var(--text);
+        -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+        transition: background-color 0.2s var(--ease);
+      }
+      .icon-button:hover { background: #3A3A3C; }
+      .icon-button svg { width: 14px; height: 14px; }
+      .dialog-close { position: absolute; top: 16px; right: 16px; z-index: 3; }
+
+      .product-dialog { width: min(1180px, calc(100vw - 48px)); max-width: none; max-height: calc(100svh - 48px); overflow: hidden; }
+      .product-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); max-height: calc(100svh - 50px); }
+      .product-gallery { display: flex; flex-direction: column; gap: 14px; padding: 20px; background: #000; overflow-y: auto; }
+      .modal-stage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; background: #000; }
+      .modal-stage img { width: 100%; height: 100%; object-fit: contain; touch-action: pan-y; user-select: none; }
+      .gallery-nav { position: absolute; top: 50%; transform: translateY(-50%); }
+      .gallery-prev { left: 12px; }
+      .gallery-next { right: 12px; }
+      .modal-counter { position: absolute; left: 12px; bottom: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(44, 44, 46, 0.85); font-size: 12px; font-variant-numeric: tabular-nums; }
+      .modal-thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+      .thumb-btn { display: flex; flex-direction: column; gap: 6px; padding: 0; border: 0; background: none; text-align: left; color: var(--muted); font-size: 12px; border-radius: 10px; }
+      .thumb-btn img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #000; border-radius: 10px; border: 1px solid var(--line); opacity: 0.6; transition: opacity 0.2s var(--ease), border-color 0.2s var(--ease); }
+      .thumb-btn:hover img { opacity: 0.9; }
+      .thumb-btn.is-active { color: var(--text); }
+      .thumb-btn.is-active img { opacity: 1; border-color: rgba(255, 255, 255, 0.6); }
+      .original-link { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; color: var(--muted); font-size: 13px; text-decoration: none; }
+      .original-link:hover { color: var(--text); }
+
+      .product-info { padding: 56px 40px 40px; overflow-y: auto; }
+      #modal-subtitle { color: var(--muted); font-size: 14px; }
+      #modal-title { margin-top: 10px; font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem); line-height: 1.15; font-weight: 600; letter-spacing: -0.03em; }
+      .modal-price { margin-top: 16px; font-size: 24px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+      .modal-availability { margin-top: 4px; color: var(--muted); font-size: 14px; }
+      .modal-availability a { color: var(--soft); text-underline-offset: 3px; }
+      .modal-description { margin-top: 24px; color: rgba(245, 245, 247, 0.86); font-size: 16px; line-height: 1.6; }
+      .spec-label { margin-top: 32px; margin-bottom: 4px; font-size: 14px; font-weight: 600; }
+      .modal-specs { border-top: 1px solid var(--line); }
+      .modal-spec-row { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .modal-spec-key { color: var(--muted); font-size: 14px; }
+      .modal-spec-val { font-size: 14px; }
+      .modal-help { margin-top: 20px; font-size: 12px; }
+
+      .photo-dialog { width: min(1400px, calc(100vw - 32px)); max-width: none; max-height: calc(100svh - 32px); overflow: hidden; background: #000; }
+      .photo-dialog > img { width: 100%; height: auto; max-height: calc(100svh - 130px); object-fit: contain; background: #000; }
+      .photo-dialog-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 22px; border-top: 1px solid var(--line); background: var(--surface); }
+      #photo-caption { font-size: 14px; white-space: pre-line; }
+
+      .noscript-note { padding: 24px var(--gutter); text-align: center; color: var(--muted); }
+
+      /* Responsive */
+      @media (max-width: 1100px) {
+        .archive-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+      @media (max-width: 1000px) {
+        #menu-toggle { display: block; }
+        .nav-links {
+          position: fixed; top: var(--nav-h); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+          padding: 8px var(--gutter) 24px; background: rgba(0, 0, 0, 0.96);
+          -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-bottom: 1px solid var(--line);
+          opacity: 0; visibility: hidden; transition: opacity 0.2s var(--ease), visibility 0s 0.2s;
+        }
+        .nav-links.is-open { opacity: 1; visibility: visible; transition: opacity 0.2s var(--ease); }
+        .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 17px; color: var(--text); }
+        .site-header:has(.nav-links.is-open) { background: rgba(0, 0, 0, 0.96); }
+        .build-grid, .hardware-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .marketplace-grid { grid-template-columns: 1fr; }
+        .product-layout { grid-template-columns: 1fr; max-height: none; }
+        .product-dialog { overflow-y: auto; }
+        .product-gallery, .product-info { overflow: visible; }
+        .product-info { padding-top: 28px; }
+      }
+      @media (max-width: 760px) {
+        body { font-size: 16px; }
+        .hero-stage { border-radius: 18px; height: 76vw; }
+        .hero-actions .btn { flex: 1 1 100%; }
+        .track-record { grid-template-columns: repeat(2, 1fr); gap: 32px 20px; }
+        .section-head { flex-direction: column; align-items: flex-start; gap: 20px; }
+        .featured-reviews-bento { grid-template-columns: 1fr; }
+        .review-card { padding: 24px; }
+        .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+        .archive-title.is-split { grid-template-columns: 1fr; }
+        .archive-title .t-sale { grid-column: 1; grid-row: auto; text-align: left; }
+        .filter-tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); scrollbar-width: none; }
+        .filter-tabs::-webkit-scrollbar { display: none; }
+        .product-dialog, .photo-dialog { width: 100vw; height: 100svh; max-height: 100svh; border: 0; border-radius: 0; }
+        .photo-dialog { display: none; }
+        .photo-dialog[open] { display: flex; flex-direction: column; justify-content: center; }
+        .photo-dialog-footer { flex-direction: column; align-items: flex-start; gap: 8px; }
+        .product-info { padding: 24px 20px 32px; }
+      }
+      @media (max-width: 560px) {
+        .build-grid, .hardware-feature-grid { grid-template-columns: 1fr; }
+        .marketplace-card { padding: 24px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition-duration: 0.01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#site-content">Skip to content</a>
+    <header id="navbar" class="site-header">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-brand" aria-label="Bober Electronics home">
+          <img src="assets/images/webp/logo.webp" class="nav-logo" width="26" height="21" alt="">
+          <span class="nav-brand-text">Bober Electronics</span>
+        </a>
+        <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+          <a href="#store-bar">Marketplaces</a>
+          <a href="#featured">Featured builds</a>
+          <a href="#testimonials">Reviews</a>
+          <a href="#refurbished">Hardware</a>
+          <a href="#archive">PC archive</a>
+          <a href="#refurb-archive">Hardware archive</a>
+        </nav>
+        <button id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+      </div>
+    </header>
+
+    <main id="site-content">
+      <section id="hero" aria-labelledby="hero-title">
+        <div class="wrap">
+          <div class="hero-copy">
+            <h1 id="hero-title" class="hero-title">Quality Computers<span class="sr-only"> - </span><br>Competitive Prices</h1>
+            <div class="hero-actions">
+              <a href="#featured" class="btn btn-primary hero-cta">Explore past builds</a>
+              <a href="#refurbished" class="btn btn-secondary hero-secondary-btn">Refurbished &amp; restored hardware</a>
+            </div>
+          </div>
+          <div class="hero-showcase">
+            <div class="hero-stage hero-carousel" role="region" aria-roledescription="carousel" aria-label="Close-ups from our builds">
+              <div id="hero-slides" class="hero-slides" aria-live="off"></div>
+            </div>
+            <div class="hero-carousel-controls">
+              <div class="hero-transport">
+                <button type="button" id="hero-prev" aria-label="Previous close-up photograph"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+              </div>
+              <div id="hero-dots" class="hero-dots" role="group" aria-label="Choose a close-up photograph"></div>
+              <span id="hero-position" class="hero-position sr-only">01 / 08</span>
+              <div class="hero-transport">
+                <button type="button" id="hero-next" aria-label="Next close-up photograph"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+                <button type="button" id="hero-pause" aria-label="Pause slideshow"><span class="hero-pause-symbol" aria-hidden="true">Ⅱ</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="hero-metrics track-record" aria-label="Our track record across selling platforms">
+            <div class="metric-item"><strong class="metric-num">150+</strong><span class="metric-label">Custom PCs sold</span></div>
+            <div class="metric-item"><strong class="metric-num">20+</strong><span class="metric-label">Refurbished &amp; restored GPUs sold</span></div>
+            <div class="metric-item"><strong class="metric-num">80+</strong><span class="metric-label">Five-star reviews</span></div>
+            <div class="metric-item"><strong class="metric-num">$120K+</strong><span class="metric-label">Total sales across platforms</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="store-bar" class="band" aria-labelledby="stores-title">
+        <div class="wrap store-bar-inner">
+          <h2 id="stores-title" class="store-heading">Our marketplaces</h2>
+          <div class="marketplace-grid">
+            <article class="marketplace-card">
+              <h3>Jawa</h3>
+              <p>Top 5% Seller, 2 years<br>Verified Seller, 3 consecutive years</p>
+              <a class="link store-btn ext" href="https://www.jawa.gg/sp/62030/bober-electronics" target="_blank" rel="noopener noreferrer">View on Jawa</a>
+            </article>
+            <article class="marketplace-card">
+              <h3>eBay</h3>
+              <p>Business Seller</p>
+              <a class="link store-btn ext" href="https://www.ebay.com/usr/bober_electronics" target="_blank" rel="noopener noreferrer">View on eBay</a>
+            </article>
+            <article class="marketplace-card">
+              <h3>Facebook Marketplace</h3>
+              <p>Earned the “Highly Rated” badge</p>
+              <a class="link store-btn ext" href="https://www.facebook.com/marketplace/profile/61550627987474/" target="_blank" rel="noopener noreferrer">View on Marketplace</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="featured" class="band" aria-labelledby="featured-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2 id="featured-title">Featured past builds</h2>
+              <p class="section-sub">Just a few of our past PC sales, with full specs and photo galleries.</p>
+            </div>
+            <a id="featured-archive-link" class="btn btn-secondary" href="#archive">View full PC build archive</a>
+          </div>
+          <div id="featured-grid" class="build-grid"></div>
+          <div class="section-bottom">
+            <p class="fine-print">Past builds. Find current availability in our <a href="#store-bar">stores</a>.</p>
+          </div>
+
+          <div id="testimonials" class="featured-reviews-wrap" role="region" aria-labelledby="testimonials-title">
+            <div class="featured-reviews-header"><h2 id="testimonials-title">What buyers are saying</h2></div>
+            <div id="featured-reviews-list" class="featured-reviews-bento"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="refurbished" class="band" aria-labelledby="refurb-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2 id="refurb-title">Refurbished &amp; restored hardware</h2>
+              <p class="section-sub">A few highlights from our past hardware sales.</p>
+            </div>
+            <a id="refurb-archive-link" class="btn btn-secondary" href="#refurb-archive">View full hardware archive</a>
+          </div>
+          <div id="refurb-grid" class="hardware-feature-grid refurb-featured-grid"></div>
+          <p class="hardware-store-note fine-print">Past sales shown. Find current hardware in our <a href="#store-bar">stores</a>.</p>
+        </div>
+      </section>
+
+      <section id="archive" class="band" aria-labelledby="archive-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2 id="archive-title">PC build archive</h2>
+              <p class="section-sub">Browse past PCs by graphics generation.</p>
+              <p class="fine-print archive-note">For more details and original listings, visit our <a href="#store-bar">selling pages</a>.</p>
+            </div>
+          </div>
+          <form class="archive-controls" role="search" aria-label="Search the PC build archive" onsubmit="return false">
+            <div class="search-wrap"><label class="sr-only" for="archive-search">Search the PC build archive</label><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input class="archive-search" id="archive-search" type="search" placeholder="Search GPU, processor, or specs" autocomplete="off"></div>
+            <label class="sr-only" for="archive-filter">Filter PCs by GPU generation</label><select id="archive-filter" hidden><option value="all">All builds</option><option value="rtx50">RTX 50 series</option><option value="rx9000">Radeon RX 9000</option><option value="rtx40">RTX 40 series</option><option value="rx7000">Radeon RX 7000</option><option value="rx6000">Radeon RX 6000</option><option value="rtx30">RTX 30 series</option><option value="rtx20">RTX 20 series</option><option value="rx5000">RX 5000</option><option value="gtx">GeForce GTX</option></select>
+            <div class="filter-tabs" id="pc-filter-tabs" role="group" aria-label="Filter PCs by GPU generation"><button class="filter-tab is-active" type="button" data-pc-filter="all" aria-pressed="true">All builds</button><button class="filter-tab" type="button" data-pc-filter="rtx50" aria-pressed="false">RTX 50 series</button><button class="filter-tab" type="button" data-pc-filter="rx9000" aria-pressed="false">Radeon RX 9000</button><button class="filter-tab" type="button" data-pc-filter="rtx40" aria-pressed="false">RTX 40 series</button><button class="filter-tab" type="button" data-pc-filter="rx7000" aria-pressed="false">Radeon RX 7000</button><button class="filter-tab" type="button" data-pc-filter="rx6000" aria-pressed="false">Radeon RX 6000</button><button class="filter-tab" type="button" data-pc-filter="rtx30" aria-pressed="false">RTX 30 series</button><button class="filter-tab" type="button" data-pc-filter="rtx20" aria-pressed="false">RTX 20 series</button><button class="filter-tab" type="button" data-pc-filter="rx5000" aria-pressed="false">RX 5000</button><button class="filter-tab" type="button" data-pc-filter="gtx" aria-pressed="false">GeForce GTX</button></div>
+          </form>
+          <div id="archive-list" class="archive-grid"></div>
+          <div id="archive-empty" class="empty-state" hidden><p>No builds match your search.</p><button id="archive-reset" class="text-link" type="button">Reset filters</button></div>
+          <div class="archive-load"><p id="archive-load-context" class="archive-load-context">A curated selection of past PC sales. Some older listings were unavailable when this site was created.</p><button id="archive-load-more" class="load-more" type="button" aria-controls="archive-list">Show all archived PCs</button></div>
+        </div>
+      </section>
+
+      <section id="refurb-archive" class="band" aria-labelledby="hardware-archive-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2 id="hardware-archive-title">Hardware archive</h2>
+              <p class="section-sub">Browse previous refurbished &amp; restored hardware sales.</p>
+              <p class="fine-print archive-note">For original listings and current availability, visit our <a href="#store-bar">selling pages</a>.</p>
+            </div>
+          </div>
+          <form class="archive-controls" role="search" aria-label="Search the refurbished and restored hardware archive" onsubmit="return false">
+            <div class="search-wrap"><label class="sr-only" for="hardware-search">Search refurbished and restored hardware</label><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input class="archive-search" id="hardware-search" type="search" placeholder="Search GPU, CPU, memory, or device" autocomplete="off"></div>
+            <label class="sr-only" for="hardware-filter">Filter hardware by category</label><select id="hardware-filter" hidden><option value="all">All hardware</option><option value="gpus">Graphics cards</option><option value="cpus">Processors</option><option value="memory">Memory</option><option value="storage">Storage</option><option value="motherboards">Motherboards</option><option value="bundles">Component bundles</option><option value="cooling">Cooling</option><option value="systems">Laptops &amp; mini PCs</option></select>
+            <div class="filter-tabs" id="hardware-filter-tabs" role="group" aria-label="Filter hardware by category"><button class="filter-tab is-active" type="button" data-hardware-filter="all" aria-pressed="true">All hardware</button><button class="filter-tab" type="button" data-hardware-filter="gpus" aria-pressed="false">Graphics cards</button><button class="filter-tab" type="button" data-hardware-filter="cpus" aria-pressed="false">Processors</button><button class="filter-tab" type="button" data-hardware-filter="memory" aria-pressed="false">Memory</button><button class="filter-tab" type="button" data-hardware-filter="storage" aria-pressed="false">Storage</button><button class="filter-tab" type="button" data-hardware-filter="motherboards" aria-pressed="false">Motherboards</button><button class="filter-tab" type="button" data-hardware-filter="bundles" aria-pressed="false">Component bundles</button><button class="filter-tab" type="button" data-hardware-filter="cooling" aria-pressed="false">Cooling</button><button class="filter-tab" type="button" data-hardware-filter="systems" aria-pressed="false">Laptops &amp; mini PCs</button></div>
+          </form>
+          <div id="hardware-archive-list" class="hardware-archive-grid archive-grid"></div>
+          <div id="hardware-empty" class="empty-state" hidden><p>No hardware matches your search.</p><button id="hardware-reset" class="text-link" type="button">Reset filters</button></div>
+          <div class="hardware-load"><p id="hardware-load-context" class="archive-load-context">A curated selection of hardware sales. Some older listings were unavailable when this site was created.</p><button id="hardware-load-more" class="load-more" type="button" aria-controls="hardware-archive-list">Show all hardware sales</button></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer">
+      <div class="footer-inner">
+        <a href="#hero" class="footer-brand"><img src="assets/images/webp/logo.webp" class="nav-logo" width="26" height="21" alt=""><span>Bober Electronics</span></a>
+        <p class="footer-copy">© 2026 Bober Electronics</p>
+        <div class="footer-links"><a href="#store-bar">Our storefronts</a><a href="#hero">Back to top</a></div>
+      </div>
+    </footer>
+
+    <dialog id="product-dialog" class="product-dialog" aria-labelledby="modal-title">
+      <button class="dialog-close icon-button" id="modal-close" type="button" aria-label="Close build details"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      <div class="product-layout">
+        <div class="product-gallery">
+          <div class="modal-stage">
+            <img id="modal-main-img" alt="" width="1000" height="850" decoding="async">
+            <button id="modal-prev" class="gallery-nav gallery-prev icon-button" type="button" aria-label="Previous build photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+            <button id="modal-next" class="gallery-nav gallery-next icon-button" type="button" aria-label="Next build photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+            <span id="modal-counter" class="modal-counter" aria-live="polite"></span>
+          </div>
+          <div id="modal-thumbs" class="modal-thumbs"></div>
+          <a id="modal-original" class="original-link ext" target="_blank" rel="noopener noreferrer">View original photograph</a>
+        </div>
+        <div class="product-info">
+          <p id="modal-subtitle"></p>
+          <h2 id="modal-title"></h2>
+          <p id="modal-price" class="modal-price"></p>
+          <p class="modal-availability">Past build. <a href="#store-bar" class="dialog-store-link">Shop current listings</a></p>
+          <p id="modal-desc" class="modal-description"></p>
+          <h3 class="spec-label">The complete specification</h3>
+          <dl id="modal-comps" class="modal-specs"></dl>
+          <p class="fine-print modal-help">Use ← → to browse photos. Press Esc to close.</p>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-caption">
+      <button id="photo-close" class="dialog-close icon-button" type="button" aria-label="Close photograph"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      <img id="photo-main-img" alt="" width="1440" height="1080" decoding="async">
+      <div class="photo-dialog-footer">
+        <p id="photo-caption"></p>
+        <a id="photo-original" class="original-link ext" target="_blank" rel="noopener noreferrer">View original photograph</a>
+      </div>
+    </dialog>
+
+    <noscript><p class="noscript-note">Please enable JavaScript to browse the galleries, or visit our <a href="https://www.jawa.gg/sp/62030/bober-electronics">Jawa storefront</a>.</p></noscript>
+
+    <script>
+      // Presentation only: set build titles GPU-first. Text is rearranged, never changed.
+      (() => {
+        const make = (cls, text) => { const s = document.createElement('span'); s.className = cls; s.textContent = text; return s; };
+        function split(node, withSale) {
+          if (node.classList.contains('is-split')) return;
+          let title = node.textContent.trim();
+          let sale = '';
+          if (withSale) {
+            const m = title.match(/(?:,\s*|\s+-\s+)?(Sold\b.*)$/i);
+            if (m) { sale = m[1].trim(); title = title.slice(0, m.index).trim(); }
+          }
+          const dash = title.search(/\s+[-—]\s+/);
+          const specs = dash >= 0 ? title.slice(0, dash) : title;
+          const kind = dash >= 0 ? title.slice(dash).replace(/^\s+[-—]\s+/, '') : '';
+          const comma = specs.indexOf(',');
+          if (comma < 0) return;
+          const parts = [make('t-lead', specs.slice(0, comma).trim())];
+          if (sale) parts.push(make('t-sale', sale));
+          parts.push(make('t-spec', specs.slice(comma + 1).trim()));
+          if (kind) parts.push(make('t-kind', kind));
+          node.replaceChildren(...parts);
+          node.classList.add('is-split');
+        }
+        let queued = false;
+        function run() {
+          queued = false;
+          document.querySelectorAll('.build-name:not(.is-split)').forEach(n => split(n, false));
+          document.querySelectorAll('.archive-title:not(.is-split)').forEach(n => split(n, true));
+        }
+        const queue = () => { if (!queued) { queued = true; requestAnimationFrame(run); } };
+        new MutationObserver(queue).observe(document.getElementById('site-content'), { childList: true, subtree: true });
+        document.addEventListener('DOMContentLoaded', queue);
+      })();
+    </script>
+  </body>
+</html>

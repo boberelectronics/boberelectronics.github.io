@@ -23,6 +23,13 @@ User: Restored-Jawa#1251
 Date: August 8, 2025
 Text: Bober Electronics was stellar! They messaged me first off letting me know if I had any questions or concerns I could let them know directly. They gave regular updates, answered all my questions, and the PC was double-packed securely for shipping. They did everything a professional custom workshop should be doing and made a completely seamless experience. Highly recommended.
 
+[FEATURED_REVIEW_6]
+User: Exalted-Jawa#5047
+Date: August 28, 2026
+Rating: 5/5
+Product: [RTX 5070, Ryzen 7, 32GB DDR4, 1TB NVMe SSD, WiFi - Liquid Cooled Gaming PC](https://www.jawa.gg/product/134740/rtx-5070-ryzen-7-32gb-ddr4-1tb-nvme-ssd-wifi-liquid-cooled-gaming-pc)
+Text: Wonderful buying experience. helpful and responsive the entire time, would definitely buy from them again
+
 [STANDARD_REVIEW_1]
 User: Tyrell
 Date: September 7, 2025
