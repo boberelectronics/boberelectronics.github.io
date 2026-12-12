@@ -158,12 +158,6 @@
     return node;
   }
 
-  function arrow() {
-    const node = element('span', 'arrow', '↗');
-    node.setAttribute('aria-hidden', 'true');
-    return node;
-  }
-
   function image(path, alt, className = '') {
     const node = element('img', className);
     node.src = path;
@@ -173,7 +167,6 @@
     return node;
   }
 
-  const featuredOrder = [1, 2, 0, ...data.featuredBuilds.map((_, index) => index).filter(index => ![1, 2, 0].includes(index))];
   let navigationFramePending = false;
   let visibleHardwareArchive = 12;
   let visibleArchive = 12;
@@ -188,34 +181,51 @@
   function renderFeatured() {
     const grid = document.getElementById('featured-grid');
     if (!grid) return;
-    const fragment = document.createDocumentFragment();
-    featuredOrder.forEach(index => {
-      const build = data.featuredBuilds[index];
-      const card = element('article', 'build-card');
+    const picker = document.getElementById('show-options');
+    const slides = data.featuredBuilds.map((build, index) => {
+      const { gpu, cpu, ram, storage } = parseBuildSummary(build);
+      const model = build.images[0].split('/').pop().replace('_FRONT.png', '');
+      const slide = element('div', 'machine');
+      slide.setAttribute('role', 'group');
+      slide.setAttribute('aria-roledescription', 'slide');
+      slide.setAttribute('aria-label', (index + 1) + ' of ' + data.featuredBuilds.length);
       const button = element('button', 'build-open');
       button.type = 'button';
       button.dataset.build = index;
-      button.setAttribute('aria-label', `View full specifications and photographs: ${build.title}, ${build.price}`);
-      const photo = element('span', 'build-photo');
-      photo.append(image(getWebpPath(build.images[0]), build.title));
-      const body = element('span', 'build-body');
-      const heading = element('span', 'build-heading');
-      heading.append(element('span', 'build-name', build.title), element('span', 'build-price', build.price));
-      const footer = element('span', 'build-bottom');
-      footer.append(element('span', '', 'Specs & photos'), arrow());
-      body.append(heading, footer);
-      button.append(photo, body);
-      card.append(button);
-      fragment.append(card);
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.setAttribute('aria-label', 'View photos and specifications for ' + build.title + ', ' + build.price);
+      const tower = element('span', 'tower');
+      tower.dataset.model = model;
+      tower.append(image(getWebpPath(build.images[0], 'full'), ''));
+      const caption = element('span', 'show-caption');
+      caption.append(element('strong', '', gpu + ' · ' + cpu),
+        element('span', 'show-specs', [ram, storage, build.price].filter(Boolean).join(' · ')),
+        element('span', 'show-link', 'Photos & specs ↗'));
+      button.append(tower, caption);
+      slide.append(button);
+      if (picker) {
+        const option = element('button', 'show-option');
+        option.type = 'button';
+        option.dataset.model = model;
+        option.setAttribute('aria-label', 'Show build ' + (index + 1) + ', ' + gpu + ', ' + cpu + ', ' + build.price);
+        option.setAttribute('aria-controls', 'featured-grid');
+        option.append(image(getWebpPath(build.images[0]), ''));
+        picker.append(option);
+      }
+      return slide;
     });
-    grid.replaceChildren(fragment);
+    grid.replaceChildren(...slides);
     queueNavigationUpdate();
   }
 
   function initHeroCarousel() {
     const container = document.getElementById('hero-slides');
-    const items = data.heroCloseups || [];
+    const items = [...(data.heroCloseups || [])];
+    const lead = items.findIndex(item => item.id === 'closeup-05');
+    if (lead > 0) items.unshift(...items.splice(lead, 1));
     if (!container || !items.length) return;
+    // Use the wide hero versions where available, keeping the original photo IDs.
+    const wideShots = ['05', '04', '02', '07', '03', '06', '01'];
     const previous = document.getElementById('hero-prev');
     const next = document.getElementById('hero-next');
     const pause = document.getElementById('hero-pause');
@@ -253,7 +263,6 @@
       img.loading = index === 0 ? 'eager' : 'lazy';
       if (index === 0) img.fetchPriority = 'high';
       img.dataset.src = encodeImagePath(item.fullImage);
-      img.style.objectFit = 'contain';
       slide.append(img);
       container.append(slide);
       slides.push(slide);
@@ -272,7 +281,10 @@
     function loadImage(index, active = false) {
       if (active) images[index].loading = 'eager';
       if (loaded.has(index)) return;
-      images[index].src = images[index].dataset.src;
+      const wideIndex = wideShots.indexOf(items[index].id.slice(-2));
+      images[index].src = wideIndex >= 0
+        ? 'assets/images/webp/hero/hero-0' + (wideIndex + 1) + '-large.webp'
+        : images[index].dataset.src;
       loaded.add(index);
     }
 
@@ -281,6 +293,7 @@
       const reduced = reducedMotion.matches;
       pause.disabled = reduced || items.length < 2;
       pauseSymbol.textContent = userPaused || reduced ? '▶' : 'Ⅱ';
+      container.classList.toggle('is-paused', userPaused);
       pause.setAttribute('aria-pressed', String(userPaused || reduced));
       pause.setAttribute('aria-label', reduced ? 'Automatic slideshow disabled for reduced motion' : userPaused ? 'Play slideshow' : 'Pause slideshow');
     }
@@ -294,8 +307,27 @@
     }
 
     function goTo(index, manual = false) {
+      const previousIndex = current;
+      const changing = loaded.size > 0;
       current = (index + items.length) % items.length;
       loadImage(current, true);
+      // Keep the outgoing frame above the new one until its replacement is ready.
+      if (changing && previousIndex !== current) {
+        container.classList.toggle('manual-change', manual);
+        const outgoing = slides[previousIndex];
+        slides.forEach(slide => slide.classList.remove('is-leaving', 'is-fading'));
+        if (!reducedMotion.matches) {
+          outgoing.classList.add('is-leaving');
+          const incoming = images[current];
+          const fade = () => {
+            if (images[current] === incoming && outgoing.classList.contains('is-leaving')) {
+              outgoing.classList.add('is-fading');
+            }
+          };
+          if (incoming.complete || !incoming.decode) fade();
+          else incoming.decode().then(fade, fade);
+        }
+      }
       // Warm just the next photograph; the remaining originals never load here.
       loadImage((current + 1) % items.length);
       slides.forEach((slide, slideIndex) => {
@@ -316,6 +348,7 @@
       schedule();
     }
 
+    window.addEventListener('pageshow', schedule);
     previous?.addEventListener('click', () => goTo(current - 1, true));
     next?.addEventListener('click', () => goTo(current + 1, true));
     [previous, next, pause].filter(Boolean).forEach(control => control.setAttribute('aria-controls', 'hero-slides'));
@@ -337,6 +370,13 @@
       observer.observe(container);
     }
     window.addEventListener('pagehide', () => window.clearTimeout(timer));
+    bindGallerySwipe(container, delta => goTo(current + delta, true));
+    document.getElementById('hero')?.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        goTo(current + (event.key === 'ArrowLeft' ? -1 : 1), true);
+      }
+    });
     updatePauseControl();
     goTo(0);
   }
@@ -359,10 +399,40 @@
     const fragment = document.createDocumentFragment();
     data.featuredReviews.forEach((review, index) => {
       const card = element('figure', `review-card${index === 0 ? ' review-featured' : ''}`);
-      card.append(element('blockquote', 'review-quote', review.text), reviewMeta(review));
+      card.append(reviewMeta(review), element('blockquote', 'review-quote', review.text));
       fragment.append(card);
     });
     container.replaceChildren(fragment);
+    const controls = document.querySelectorAll('[data-review-step]');
+    const reviews = [...container.children];
+    function updateControls() {
+      // Size the section to the visible reviews, including when the fonts or viewport change.
+      const start = container.scrollLeft;
+      const end = start + container.clientWidth;
+      if (container.clientWidth) {
+        const visible = reviews.filter(card => card.offsetLeft < end - 1 && card.offsetLeft + card.offsetWidth > start + 1);
+        container.style.height = Math.max(...visible.map(card => card.offsetHeight)) + 'px';
+      }
+      controls.forEach(button => {
+        const atStart = start <= 1;
+        const atEnd = end >= container.scrollWidth - 1;
+        button.disabled = Number(button.dataset.reviewStep) < 0 ? atStart : atEnd;
+      });
+    }
+    controls.forEach(button => button.addEventListener('click', () => {
+      const [first, second] = container.children;
+      if (!second) return;
+      const stride = second.offsetLeft - first.offsetLeft;
+      const perPage = Math.round(container.clientWidth / stride);
+      container.scrollBy({ left: Number(button.dataset.reviewStep) * stride * perPage });
+    }));
+    container.addEventListener('scroll', updateControls, { passive: true });
+    window.addEventListener('resize', updateControls);
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(updateControls);
+      reviews.forEach(card => observer.observe(card));
+    }
+    updateControls();
     queueNavigationUpdate();
   }
 
@@ -429,15 +499,24 @@
     button.dataset.original = encodeImagePath(item.images[0]);
     button.setAttribute('aria-label', `Enlarge hardware photograph: ${item.title}. ${item.saleText}`);
     const photo = element('span', 'hardware-photo');
-    const img = image(encodeImagePath(item.thumbnail), item.title);
-    img.width = 640;
-    img.height = 480;
+    const img = image(encodeImagePath(archived ? item.thumbnail : item.fullImage), item.title);
+    if (archived) {
+      img.width = 640;
+      img.height = 480;
+    }
     img.style.objectFit = 'contain';
     photo.append(img);
     const body = element('span', 'hardware-body');
-    body.append(element('span', 'hardware-category', getHardwareCategoryLabel(item.category)),
-      element('span', 'hardware-title', item.title), element('span', 'hardware-sale', item.saleText));
-    if (!archived) body.append(element('span', 'hardware-bottom', 'View photograph'));
+    if (archived) {
+      body.append(element('span', 'hardware-title', item.title), element('span', 'hardware-sale', item.saleText));
+    } else {
+      card.classList.add('machine');
+      button.classList.add('build-open');
+      button.setAttribute('aria-haspopup', 'dialog');
+      body.classList.add('show-caption');
+      body.append(element('strong', 'hardware-title', item.title.split(/ \| | - /)[0]),
+        element('span', 'show-specs', item.saleText), element('span', 'show-link', 'View photo ↗'));
+    }
     button.append(photo, body);
     card.append(button);
     return card;
@@ -447,7 +526,21 @@
     const grid = document.getElementById('refurb-grid');
     if (!grid) return;
     const fragment = document.createDocumentFragment();
-    featuredHardware.forEach(item => fragment.append(createHardwareCard(item)));
+    const picker = document.getElementById('parts-options');
+    featuredHardware.forEach((item, index) => {
+      const card = createHardwareCard(item);
+      card.setAttribute('role', 'group');
+      card.setAttribute('aria-roledescription', 'slide');
+      card.setAttribute('aria-label', (index + 1) + ' of ' + featuredHardware.length);
+      fragment.append(card);
+      if (!picker) return;
+      const option = element('button', 'show-option');
+      option.type = 'button';
+      option.setAttribute('aria-label', 'Show ' + item.title);
+      option.setAttribute('aria-controls', 'refurb-grid');
+      option.append(image(encodeImagePath(item.thumbnail), ''));
+      picker.append(option);
+    });
     grid.replaceChildren(fragment);
     queueNavigationUpdate();
   }
@@ -474,9 +567,10 @@
       context.setAttribute('role', 'status');
       context.setAttribute('aria-live', 'polite');
       context.hidden = !filtered.length;
-      context.textContent = 'A curated selection of hardware sales. Some older listings were unavailable when this site was created.';
     }
     const more = document.getElementById('hardware-load-more');
+    const shortcut = document.querySelector('[data-target="hardware-load-more"]');
+    if (shortcut) shortcut.hidden = !remaining;
     if (more) {
       more.hidden = !remaining;
       more.disabled = !remaining;
@@ -516,7 +610,14 @@
       img.style.objectFit = 'contain';
       photo.append(img);
       const copy = element('span', 'archive-copy');
-      copy.append(element('span', 'archive-title', build.title));
+      const title = element('span', 'archive-title', build.title);
+      const parts = build.title.match(/^([^,]+)(, )(.+?)(, | - )(Sold .+)$/);
+      if (parts && list.classList.contains('portfolio')) {
+        const [, gpu, separator, specs, divider, sale] = parts;
+        title.replaceChildren(element('strong', '', gpu), element('span', 'sr-only', separator),
+          element('span', '', specs), element('span', 'sr-only', divider), element('span', 'sale', sale));
+      }
+      copy.append(title);
       button.append(photo, copy);
       card.append(button);
       fragment.append(card);
@@ -530,9 +631,10 @@
       context.setAttribute('role', 'status');
       context.setAttribute('aria-live', 'polite');
       context.hidden = !filtered.length;
-      context.textContent = 'A curated selection of past PC sales. Some older listings were unavailable when this site was created.';
     }
     const more = document.getElementById('archive-load-more');
+    const shortcut = document.querySelector('[data-target="archive-load-more"]');
+    if (shortcut) shortcut.hidden = !remaining;
     if (more) {
       more.hidden = !remaining;
       more.disabled = !remaining;
@@ -560,6 +662,8 @@
       document.body.style.overflow = 'hidden';
     }
     dialog.showModal();
+    dialog.scrollTop = 0;
+    dialog.querySelectorAll('.product-gallery, .product-info').forEach(panel => { panel.scrollTop = 0; });
     dialog.querySelector('[data-dialog-close]')?.focus({ preventScroll: true });
   }
 
@@ -674,12 +778,16 @@
     });
   }
 
-  function bindGallerySwipe() {
-    const main = document.getElementById('modal-main-img');
+  function bindGallerySwipe(main, step) {
     if (!main) return;
     let gesture = null;
+    let swiped = false;
+    main.addEventListener('click', event => {
+      if (swiped) event.stopImmediatePropagation();
+    }, true);
     main.draggable = false;
     main.addEventListener('pointerdown', event => {
+      swiped = false;
       if (event.pointerType === 'mouse' || !event.isPrimary) return;
       gesture = { x: event.clientX, y: event.clientY };
       main.setPointerCapture(event.pointerId);
@@ -689,16 +797,91 @@
       const dx = event.clientX - gesture.x;
       const dy = event.clientY - gesture.y;
       gesture = null;
-      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.3) setProductImage(activeImage + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        step(dx < 0 ? 1 : -1);
+        // Avoid opening a build on the synthetic click after a swipe.
+        swiped = true;
+      }
     });
     main.addEventListener('pointercancel', () => { gesture = null; });
+  }
+
+  function initShowcase(gallery, label) {
+    if (!gallery) return;
+    const grid = gallery.querySelector('.machines');
+    const slides = [...grid.children];
+    if (!slides.length) return;
+    const options = [...gallery.querySelector('.show-options').children];
+    const pause = gallery.querySelector('.show-pause');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let paused = false;
+    let inView = !('IntersectionObserver' in window);
+    let timer;
+    function schedule() {
+      window.clearTimeout(timer);
+      if (paused || reduced.matches || !inView || document.hidden || slides.length < 2) return;
+      timer = window.setTimeout(() => {
+        // The jump from the hero can leave a stationary cursor over the PC.
+        if (document.querySelector('dialog[open]') || grid.matches(':focus-within, :active')) {
+          schedule();
+        } else {
+          select(current + 1, false);
+        }
+      }, 6500);
+    }
+    function select(index, manual = true) {
+      const refocus = grid.contains(document.activeElement);
+      current = (index + slides.length) % slides.length;
+      grid.setAttribute('aria-live', manual ? 'polite' : 'off');
+      slides.forEach((slide, i) => {
+        const active = i === current;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', String(!active));
+        slide.inert = !active;
+        options[i].setAttribute('aria-pressed', String(active));
+      });
+      if (refocus) slides[current].querySelector('button').focus({ preventScroll: true });
+      schedule();
+    }
+    function updatePause() {
+      pause.hidden = reduced.matches;
+      pause.setAttribute('aria-label', (paused ? 'Play ' : 'Pause ') + label);
+      pause.querySelector('span').textContent = paused ? '▶' : 'Ⅱ';
+      schedule();
+    }
+    pause.addEventListener('click', () => { paused = !paused; updatePause(); });
+    options.forEach((button, i) => button.addEventListener('click', () => select(i)));
+    gallery.querySelector('.show-controls button:last-child').addEventListener('click', () => select(current + 1));
+    gallery.querySelector('.show-controls button:first-child').addEventListener('click', () => select(current - 1));
+    gallery.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      select(current + (event.key === 'ArrowLeft' ? -1 : 1));
+      if (options.includes(event.target)) options[current].focus({ preventScroll: true });
+    });
+    slides.forEach(slide => bindGallerySwipe(slide.querySelector('button'), delta => select(current + delta)));
+    reduced.addEventListener('change', updatePause);
+    document.addEventListener('visibilitychange', schedule);
+    window.addEventListener('pagehide', () => window.clearTimeout(timer));
+    window.addEventListener('pageshow', schedule);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.intersectionRatio >= .35;
+        schedule();
+      }, { threshold: .35 }).observe(gallery);
+    }
+    select(0, false);
+    updatePause();
   }
 
   function init() {
     initHeroCarousel();
     renderFeatured();
+    initShowcase(document.getElementById('showcase'), 'featured PCs');
     renderFeaturedReviews();
     renderFeaturedHardware();
+    initShowcase(document.getElementById('hardware-showcase'), 'featured hardware');
     renderHardwareArchive();
     renderArchive();
 
@@ -778,9 +961,32 @@
     bindDialog(document.getElementById('photo-dialog'), document.getElementById('photo-close'));
     document.getElementById('modal-prev')?.addEventListener('click', () => setProductImage(activeImage - 1));
     document.getElementById('modal-next')?.addEventListener('click', () => setProductImage(activeImage + 1));
-    bindGallerySwipe();
+    bindGallerySwipe(document.getElementById('modal-main-img'), delta => setProductImage(activeImage + delta));
+    document.querySelectorAll('.jump-show-all').forEach(button => {
+      button.addEventListener('click', () => {
+        const search = button.closest('section').querySelector('input');
+        document.getElementById(button.dataset.target).click();
+        search.focus({ preventScroll: true });
+      });
+    });
+    const archives = document.querySelector('.archives');
+    if (archives) {
+      document.addEventListener('click', event => {
+        if (!event.target.closest('.archives summary')) archives.open = false;
+        if (!event.target.closest('#nav-links, #menu-toggle')) closeMenu();
+      });
+      document.addEventListener('focusin', event => {
+        if (!archives.contains(event.target)) archives.open = false;
+        if (!event.target.closest('#nav-links, #menu-toggle')) closeMenu();
+      });
+    }
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') {
+        if (archives?.open) {
+          archives.open = false;
+          archives.querySelector('summary').focus();
+          return;
+        }
         const menuOpen = document.getElementById('menu-toggle')?.getAttribute('aria-expanded') === 'true';
         closeMenu(menuOpen);
       }
@@ -796,6 +1002,7 @@
       const open = navigation?.classList.toggle('is-open') || false;
       document.getElementById('menu-toggle').setAttribute('aria-expanded', String(open));
       document.getElementById('menu-toggle').setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      if (open) navigation.querySelector('a')?.focus({ preventScroll: true });
     });
     document.querySelectorAll('#nav-links a').forEach(link => link.addEventListener('click', closeMenu));
     window.matchMedia('(min-width: 1001px)').addEventListener('change', event => { if (event.matches) closeMenu(); });

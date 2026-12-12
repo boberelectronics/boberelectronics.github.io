@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => readFileSync(path.join(root, file), 'utf8');
 const html = read('index.html');
 const js = read('script.js');
-const css = read('style.css');
+const css = read('studio.css');
 const tags = [...html.matchAll(/<([a-z][\w:-]*)\b([^<>]*?)>/gi)].map(match => {
   const attributes = Object.fromEntries([...match[2].matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g)]
     .map(attribute => [attribute[1].toLowerCase(), attribute[2] ?? attribute[3] ?? attribute[4]]));
@@ -98,8 +98,16 @@ assert.doesNotMatch(filterMarkup, /Earlier Radeon/i, 'The specific RX 5000 filte
 assert.match(filterMarkup, /value=["']rx5000["'][^>]*>\s*RX\s*5000/i);
 assert.deepEqual([...filterMarkup.matchAll(/<option\b[^>]*value=["']([^"']+)["']/gi)].map(match => match[1]), ['all', 'rtx50', 'rx9000', 'rtx40', 'rx7000', 'rx6000', 'rtx30', 'rtx20', 'rx5000', 'gtx'], 'PC archive should expose only All PCs and GPU generation filters');
 assert.ok(tags.some(tag => tag.name === 'a' && tag.attributes.id === 'featured-archive-link' && tag.attributes.href === '#archive'), 'Featured portfolio needs a direct full-PC-archive action');
-assert.ok(headingText('refurb-title'), 'Featured hardware needs a descriptive heading');
+assert.match(headingText('refurb-title'), /^Featured restored hardware$/i);
+for (const id of ['hardware-showcase', 'parts-options', 'parts-prev', 'parts-next', 'parts-pause']) {
+  assert.ok(idSet.has(id), 'Missing hardware carousel element ' + id);
+}
 assert.ok(headingText('hardware-archive-title'), 'Hardware archive needs a descriptive heading');
+for (const id of ['archive-load-context', 'hardware-load-context']) {
+  const notice = html.match(new RegExp('<p id="' + id + '"[^>]*>([^<]+)</p>'))?.[1];
+  assert.match(notice, /every sale I can still document.*no longer have access to some older listings/i);
+  assert.doesNotMatch(notice, /\d|a selection/i, 'Archive notices should explain record availability without a counter');
+}
 assert.ok(tags.some(tag => tag.attributes.id === 'hardware-load-more' && tag.attributes['aria-controls'] === 'hardware-archive-list'), 'Hardware archive needs an accessible show-all control');
 assert.ok(tags.some(tag => tag.name === 'a' && tag.attributes.id === 'refurb-archive-link' && tag.attributes.href === '#refurb-archive'), 'Featured hardware needs a direct archive action');
 const hardwareFilterMarkup = html.match(/<select\b[^>]*id=["']hardware-filter["'][^>]*>([\s\S]*?)<\/select>/i)?.[1];
@@ -114,7 +122,7 @@ const testimonialsStart = html.search(/\bid=["']testimonials["']/i);
 assert.ok(testimonialsStart > featuredStart && testimonialsStart < html.indexOf('</section>', featuredStart), 'Highlighted-review feature must remain inside the featured PC section');
 for (const id of ['hero-slides', 'hero-prev', 'hero-next', 'hero-pause', 'hero-position', 'hero-dots']) assert.ok(idSet.has(id), `Missing hero carousel control: ${id}`);
 assert.match(tags.find(tag => tag.attributes.id === 'hero-position').attributes.class || '', /\bsr-only\b/, 'Hero position should be visually hidden while remaining accessible');
-assert.equal(headingText('stores-title').toLowerCase(), 'our marketplaces');
+assert.equal(headingText('stores-title').toLowerCase(), 'my marketplaces');
 assert.match(publicCopy, /Business Seller/i, 'Documented eBay Business Seller credential must remain visible');
 const mainOrder = ['hero', 'store-bar', 'featured', 'refurbished', 'archive', 'refurb-archive'].map(id => html.search(new RegExp(`<section\\b[^>]*id=["']${id}["']`, 'i')));
 assert.ok(mainOrder.every((position, index) => position >= 0 && (!index || position > mainOrder[index - 1])), 'Main sections must follow the requested marketplace/portfolio/archive order');
@@ -129,6 +137,12 @@ for (const [containerId, attribute, values] of [
   assert.deepEqual(buttons.map(tag => tag.attributes[attribute]), values);
   assert.ok(buttons.every(tag => /^(true|false)$/.test(tag.attributes['aria-pressed'] || '')), 'Filter pills must expose their selected state');
 }
+assert.ok(html.slice(featuredStart, testimonialsStart).includes('id="showcase"'));
+assert.ok(!html.includes('archive-cases.css') && !js.includes('photo.dataset.pc'));
+assert.ok(!idSet.has('open-gallery') && !idSet.has('gallery-dialog'), 'Hero has no expand control');
+assert.doesNotMatch(publicCopy, /Shop current listings on Jawa/);
+assert.match(css, /\.closeups \.hero-slide-image\s*\{[^}]*object-fit: cover/, 'Hero photos should fill the screen');
+for (let n = 1; n <= 7; n++) checkReference('assets/images/webp/hero/hero-0' + n + '-large.webp');
 const reference = JSON.parse(read('tools/qa/argon-reference-manifest.json'));
 for (const item of reference.files) {
   const referencePath = path.join(root, item.file);
@@ -144,6 +158,13 @@ vm.createContext(sandbox);
 vm.runInContext(read('data.js'), sandbox, { filename: 'data.js' });
 vm.runInContext(js, sandbox, { filename: 'script.js' });
 const { BOBER_DATA: data, BOBER_UTILS: utils } = sandbox.window;
+assert.doesNotMatch(css, /\[data-part[=\]]/, 'Keep original backgrounds in the hardware carousel');
+assert.match(css, /\.hardware-gallery \.show-option img\s*\{[^}]*object-fit:\s*contain/, 'Keep hardware thumbnails uncropped');
+for (const build of data.featuredBuilds) {
+  const model = path.basename(build.images[0], '_FRONT.png');
+  assert.ok(css.includes('[data-model="' + model + '"] img {'), 'Missing tower outline ' + model);
+}
+assert.ok(html.includes('assets/images/webp/logo.webp'), 'Keep the original Bober logo');
 for (const original of [...data.featuredBuilds.flatMap(build => build.images), ...data.soldBuilds.map(build => build.image)]) {
   for (const variant of ['thumb', 'full']) checkReference(utils.getWebpPath(original, variant));
 }

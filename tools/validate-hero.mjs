@@ -1,10 +1,10 @@
-/** Exercise the actual hero carousel and five-review renderer with deterministic timers. */
+/** Exercise the actual hero carousel and six-review renderer with deterministic timers. */
 import assert from 'node:assert/strict';
 import { makeHarness } from './test-dom.mjs';
 
 const harness = makeHarness({ hero: true, reviews: true });
 const { nodes, window, document, timers, advance } = harness;
-const items = window.BOBER_DATA.heroCloseups;
+const items = [...window.BOBER_DATA.heroCloseups].sort((a, b) => Number(b.id === 'closeup-05') - Number(a.id === 'closeup-05'));
 const total = items.length;
 const slides = nodes['hero-slides'].children;
 const dots = nodes['hero-dots'].children;
@@ -29,10 +29,9 @@ slides.forEach((slide, index) => {
   assert.equal(slide.getAttribute('aria-roledescription'), 'slide');
   assert.equal(image.alt, items[index].alt);
   assert.equal(image.dataset.src, window.BOBER_UTILS.encodeImagePath(items[index].fullImage));
-  assert.equal(image.style.objectFit, 'contain');
   assert.equal(slide.querySelector('figcaption'), null, 'Hero photographs must not render visible caption text');
   assert.equal(dots[index].getAttribute('aria-controls'), slide.id);
-  if (index < 2) assert.equal(image.src, image.dataset.src);
+  if (index < 2) assert.equal(image.src, 'assets/images/webp/hero/hero-0' + [1, 7][index] + '-large.webp');
   else assert.equal(image.src, undefined, 'Only the first and next optimized photographs should load initially');
 });
 assert.equal(slides[0].querySelector('img').loading, 'eager');
@@ -60,7 +59,7 @@ assert.equal(document.activeElement, dots[4]);
 assert.equal(dots[4].isConnected, true, 'Changing slides must retain the focused dot node');
 assert.equal(nodes['hero-position'].getAttribute('aria-live'), 'polite');
 assert.equal(nodes['hero-dots'].children[4], dots[4]);
-assert.equal(slides[4].querySelector('img').src, window.BOBER_UTILS.encodeImagePath(items[4].fullImage));
+assert.equal(slides[4].querySelector('img').src, 'assets/images/webp/hero/hero-05-large.webp');
 pause.emit('click');
 assert.equal(pause.getAttribute('aria-label'), 'Play slideshow');
 assert.equal(pause.getAttribute('aria-pressed'), 'true');

@@ -12,10 +12,17 @@ const featuredGrid = nodes['refurb-grid'];
 const cardButtons = grid => grid.children.map(card => card.querySelector('button'));
 assert.equal(items.length, 44, 'The authoritative hardware collection must contain all supplied records');
 assert.equal(data.refurbishedItems.length, 4, 'The original four historical records must remain preserved');
-assert.equal(featuredGrid.children.length, 6, 'All six hardware highlights must be visible immediately');
+assert.equal(featuredGrid.children.length, 6, 'All six hardware highlights must be in the carousel');
 assert.deepEqual(cardButtons(featuredGrid).map(button => button.dataset.hardwareId), Array.from(data.featuredHardwareIds));
+for (const button of cardButtons(featuredGrid)) {
+  const item = byId.get(button.dataset.hardwareId);
+  assert.equal(button.querySelector('img').src, utils.encodeImagePath(item.fullImage));
+  assert.equal(button.querySelector('img').style.objectFit, 'contain');
+  assert.equal(button.dataset.photo, utils.encodeImagePath(item.fullImage));
+  assert.equal(button.dataset.original, utils.encodeImagePath(item.images[0]));
+}
 const pcButtons = cardButtons(nodes['featured-grid']);
-assert.equal(pcButtons.length, 9, 'All nine featured PC builds must be visible immediately');
+assert.equal(pcButtons.length, 9, 'All nine featured PCs must be in the carousel');
 assert.deepEqual(new Set(pcButtons.map(button => Number(button.dataset.build))), new Set(data.featuredBuilds.map((_, index) => index)));
 
 const list = nodes['hardware-archive-list'];
@@ -29,14 +36,12 @@ function revealAll(expectedCount) {
   assert.equal(more.hidden, expectedCount <= 12);
   if (expectedCount > 12) {
     assert.equal(more.textContent, 'Show all hardware sales');
-    assert.match(nodes['hardware-load-context'].textContent, /selection|preview/i);
     more.emit('click');
     assert.equal(ids().length, expectedCount, 'One activation must reveal all matching hardware');
     assert.equal(more.hidden, true);
     assert.equal(document.activeElement, buttons()[12], 'Show all must focus the first newly revealed item');
   }
   assert.equal(nodes['hardware-load-context'].hidden, expectedCount === 0);
-  assert.doesNotMatch(nodes['hardware-load-context'].textContent, /\d/);
   assert.equal(new Set(ids()).size, expectedCount, 'Hardware browsing duplicated a record');
   return ids();
 }
@@ -110,5 +115,5 @@ assert.equal(hardwarePills[0].getAttribute('aria-pressed'), 'true', 'Hardware re
 assert.equal(utils.getHardwareGpuSortKey({ title: 'GeForce GT 630 GPU' }).model, 630);
 assert.ok(utils.compareHardwareItems(byId.get('hardware-015'), byId.get('hardware-008')) < 0, 'RTX 3090 should precede RTX 3080 within its generation');
 assert.ok(utils.compareHardwareItems(byId.get('hardware-025'), byId.get('hardware-018')) < 0, 'RTX 3070 Ti should precede RTX 3070');
-console.log('PASS: All 9 featured PCs and all 6 hardware highlights render immediately; hardware preview reveals all 44 in one action, each exact title/sale phrase and correct thumbnail/full/original association.');
+console.log('PASS: All 9 featured PC slides and all 6 hardware highlights render; hardware preview reveals all 44 in one action, each exact title/sale phrase and correct thumbnail/full/original association.');
 console.log('PASS: All 8 category counts, branded-GPU ordering, token search, decimal prices, quantity search, empty/reset state, lightboxes and focus return pass actual-handler regression checks.');
